@@ -295,8 +295,8 @@
   box-shadow: 0 7px 22px rgba(27, 58, 112, .055);
   cursor: pointer;
   outline: none;
-  transition: transform .23s ease, box-shadow .23s ease, border-color .23s ease;
-  animation: scBookingEnter .42s both;
+  transition: transform .26s cubic-bezier(.22,.8,.28,1), box-shadow .26s ease, border-color .26s ease;
+  animation: scBookingEnter .42s cubic-bezier(.22,.8,.28,1) both;
 }
 
 .sc-booking-card::before {
@@ -306,13 +306,18 @@
   content: "";
   background: var(--card-accent);
   opacity: .95;
+  transition: width .22s ease;
 }
 
 .sc-booking-card:hover,
 .sc-booking-card:focus-visible {
-  transform: translateY(-5px);
-  border-color: color-mix(in srgb, var(--card-accent) 35%, #dce6f5);
-  box-shadow: 0 17px 34px rgba(28, 63, 126, .13);
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--card-accent) 40%, #dce6f5);
+  box-shadow: 0 20px 38px rgba(20, 46, 94, .12), 0 4px 12px rgba(20, 46, 94, .05);
+}
+
+.sc-booking-card:hover .sc-card-category-icon {
+  transform: scale(1.07);
 }
 
 .sc-booking-card:focus-visible {
@@ -475,11 +480,11 @@
 .sc-card-info-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
-  padding: 12px;
-  background: linear-gradient(120deg, #f7faff, #f3f7fd);
-  border: 1px solid #e5edf8;
-  border-radius: 12px;
+  gap: 12px;
+  padding: 12px 0;
+  background: transparent;
+  border-top: 1px solid #eef3fa;
+  border-bottom: 1px solid #eef3fa;
 }
 
 .sc-card-info-item {

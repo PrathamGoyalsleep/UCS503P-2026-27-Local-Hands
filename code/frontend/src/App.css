@@ -1689,3 +1689,28 @@ button:active, .btn:active { transform: translateY(1px) scale(.99); }
 .chat-page main { background: #F8FAFC !important; }
 .chat-page input { border-color: #CBD5E1 !important; }
 .worker-registration-page { background: #F8FAFC !important; }
+
+/* Global micro-interactions & smooth hover polish */
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.sc-step-card, .sc-benefit, .sc-metric, .sc-faq-item {
+  transition: transform .24s cubic-bezier(.22,.8,.28,1), box-shadow .24s ease, border-color .24s ease !important;
+}
+.sc-step-card:hover, .sc-benefit:hover, .sc-metric:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(18, 42, 82, .08) !important;
+  border-color: #CBDDF2 !important;
+}
+.sc-text-link svg, .sc-worker-link svg {
+  transition: transform .2s ease;
+}
+.sc-text-link:hover svg, .sc-worker-link:hover svg {
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active:not(:disabled), .sc-step-card, .sc-benefit, .sc-metric, .sc-text-link svg, .sc-worker-link svg {
+    transition: none !important;
+    transform: none !important;
+  }
+}
