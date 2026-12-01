@@ -24,6 +24,19 @@ import {
   BadgeCheck,
 } from "../components/icons";
 
+const PRO_PORTRAITS = {
+  Plumber: "/images/pros/plumber.jpg",
+  Cleaning: "/images/pros/cleaning.jpg",
+};
+
+const getCleanProPhoto = (worker) => {
+  const raw = worker.photo || worker.profileImage || worker.userId?.profileImage || "";
+  if (raw && !raw.includes("images.unsplash.com") && !raw.includes("randomuser.me")) {
+    return raw;
+  }
+  return PRO_PORTRAITS[worker.category] || "";
+};
+
 const SERVICE_IMAGE_POOL = [
   "/images/services/appliance-repair.svg",
   "/images/services/washing-machine.svg",
@@ -131,7 +144,7 @@ export default function Home() {
       .slice(0, 12)
       .map((worker) => {
         const matchedCategory = SERVICE_CATEGORIES.find((item) => item.name.toLowerCase() === String(worker.category || "").toLowerCase()) || SERVICE_CATEGORIES[0];
-        const avatar = worker.photo || worker.profileImage || worker.userId?.profileImage || "";
+        const avatar = getCleanProPhoto(worker);
         return { ...worker, _avatar: avatar, _matchedCategory: matchedCategory };
       });
   }, [workers]);

@@ -766,8 +766,12 @@ export default function Search() {
                   <div style={{ padding: "0 1.25rem 1.15rem", display: "flex", flexDirection: "column", flex: 1 }}>
                     <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: ".75rem", marginTop: "-35px", marginBottom: ".8rem" }}>
                       <div style={{ width: 76, height: 76, borderRadius: "19px", flexShrink: 0, overflow: "hidden", display: "grid", placeItems: "center", background: sc.bg, color: sc.color, border: "4px solid #FFFFFF", boxShadow: "0 5px 16px rgba(15,23,42,.12)", fontWeight: 850, fontSize: "1.45rem", fontFamily: "'Outfit', sans-serif" }}>
-                        {worker.photo ? (
+                        {worker.photo && !worker.photo.includes("images.unsplash.com") ? (
                           <img src={worker.photo} alt={name} style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                        ) : worker.category === "Plumber" ? (
+                          <img src="/images/pros/plumber.jpg" alt={name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                        ) : worker.category === "Cleaning" ? (
+                          <img src="/images/pros/cleaning.jpg" alt={name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                         ) : name.charAt(0).toUpperCase()}
                       </div>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: ".3rem", color: "#1E4E8C", background: "#EEF4FB", border: "1px solid #CBDDF2", borderRadius: "999px", padding: ".34rem .58rem", fontSize: ".69rem", fontWeight: 750, marginBottom: ".15rem", fontFamily: "'Outfit', sans-serif" }}>
