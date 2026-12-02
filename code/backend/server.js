@@ -15,11 +15,30 @@ const app    = express();
 const server = http.createServer(app);
 
 // --------------------------------------------------
-// Socket.io — real-time chat
+// Socket.io — real-time chat & production CORS
 // --------------------------------------------------
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+
+const corsOrigin = (origin, callback) => {
+    if (!origin) return callback(null, true);
+    const normalized = origin.replace(/\/+$/, "");
+    if (
+        allowedOrigins.includes(normalized) ||
+        allowedOrigins.includes("*") ||
+        normalized === "https://serveconnect-frontend.onrender.com" ||
+        /^https:\/\/serveconnect-frontend-[a-z0-9-]+\.onrender\.com$/i.test(normalized)
+    ) {
+        return callback(null, true);
+    }
+    return callback(null, false);
+};
+
 const io = new Server(server, {
     cors: {
-        origin: process.env.CLIENT_URL || "http://localhost:5173",
+        origin: corsOrigin,
         methods: ["GET", "POST"],
         credentials: true
     }
@@ -179,18 +198,36 @@ io.on("connection", (socket) => {
 // --------------------------------------------------
 // REST API
 // --------------------------------------------------
-connectDB();
+if (process.env.NODE_ENV !== "test") {
+    connectDB();
+}
 
-app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173", credentials: true }));
-app.use(express.json());
+app.use(cors({ origin: corsOrigin, credentials: true }));
+app.use(express.json({
+    verify: (req, res, buf) => {
+        req.rawBody = buf;
+    }
+}));
 
 app.get("/", (req, res) => res.send("ServeConnect Backend is running"));
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "ok",
+        dbConnected: mongoose.connection.readyState === 1
+    });
+});
 
 app.use("/api/auth",     require("./routes/authRoutes"));
 app.use("/api/workers",  require("./routes/workerRoutes"));
 app.use("/api/admin",    require("./routes/adminRoutes"));
 app.use("/api/bookings", require("./routes/bookingRoutes"));
 app.use("/api/chat",     require("./routes/chatRoutes"));
+app.use("/api/payments", require("./routes/paymentRoutes"));
+app.use("/api/reviews",  require("./routes/reviewRoutes"));
 
-const PORT = process.env.PORT || 5000;
-server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+if (process.env.NODE_ENV !== "test") {
+    const PORT = process.env.PORT || 5000;
+    server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
+
+module.exports = app;
