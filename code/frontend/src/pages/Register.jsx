@@ -84,24 +84,58 @@ function Register() {
 
   return (
     <div className="login-split-page">
-      <div className="login-left-section" style={{ backgroundImage: "url(/images/login-hero.jpg)", backgroundSize: "cover", backgroundPosition: "center" }}>
-        <div className="login-hero-overlay">
-          <Link to="/" className="login-brand-row" style={{ textDecoration: "none" }}>
-            <span className="login-brand-icon">S</span>
-            <span className="login-brand-text">ServeConnect</span>
+      <div className="login-left-section" style={{ backgroundImage: "url(/images/login-hero.jpg)", backgroundSize: "cover", backgroundPosition: "center", position: "relative" }}>
+        <div
+          className="login-hero-overlay"
+          style={{
+            background: "linear-gradient(135deg, rgba(10, 17, 40, 0.88) 0%, rgba(15, 23, 42, 0.74) 100%)",
+            color: "#FFFFFF",
+            padding: "2.5rem",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            height: "100%",
+          }}
+        >
+          <Link to="/" className="login-brand-row" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "0.65rem" }}>
+            <span className="login-brand-icon" style={{ color: "#FFFFFF" }}>S</span>
+            <span className="login-brand-text" style={{ color: "#FFFFFF", fontWeight: 800, fontSize: "1.15rem" }}>ServeConnect</span>
           </Link>
-          <div className="login-hero-content">
-            <span className="login-hero-pill">
-              <ShieldCheck size={14} /> Verified Home Services
+          <div className="login-hero-content" style={{ color: "#FFFFFF", maxWidth: "460px" }}>
+            <span
+              className="login-hero-pill"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px",
+                padding: "6px 12px",
+                borderRadius: "999px",
+                background: "rgba(255, 255, 255, 0.14)",
+                border: "1px solid rgba(255, 255, 255, 0.24)",
+                color: "#E2E8F0",
+                fontSize: "0.78rem",
+                fontWeight: 700,
+                marginBottom: "1rem",
+              }}
+            >
+              <ShieldCheck size={14} color="#93C5FD" /> Verified Home Services
             </span>
-            <h1 className="login-hero-title">Join ServeConnect in seconds.</h1>
-            <p className="login-hero-subtitle">
+            <h1 className="login-hero-title" style={{ color: "#FFFFFF", fontSize: "clamp(1.9rem, 2.8vw, 2.5rem)", fontWeight: 800, lineHeight: 1.15, margin: "0 0 0.85rem" }}>
+              Join ServeConnect in seconds.
+            </h1>
+            <p className="login-hero-subtitle" style={{ color: "rgba(255, 255, 255, 0.84)", fontSize: "0.95rem", lineHeight: 1.6, margin: "0 0 1.5rem" }}>
               Book background-verified technicians for plumbing, electrical, cleaning, and repairs—or register as a skilled partner.
             </p>
-            <div className="login-trust-list">
-              <div className="login-trust-item"><CheckCircle2 size={16} /> Transparent hourly rates</div>
-              <div className="login-trust-item"><CheckCircle2 size={16} /> Real-time booking &amp; chat</div>
-              <div className="login-trust-item"><CheckCircle2 size={16} /> Secure online checkout</div>
+            <div className="login-trust-list" style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+              <div className="login-trust-item" style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 14px", borderRadius: "10px", background: "rgba(255, 255, 255, 0.1)", border: "1px solid rgba(255, 255, 255, 0.18)", color: "#FFFFFF", fontSize: "0.88rem", fontWeight: 600 }}>
+                <CheckCircle2 size={16} color="#60A5FA" /> Transparent hourly rates
+              </div>
+              <div className="login-trust-item" style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 14px", borderRadius: "10px", background: "rgba(255, 255, 255, 0.1)", border: "1px solid rgba(255, 255, 255, 0.18)", color: "#FFFFFF", fontSize: "0.88rem", fontWeight: 600 }}>
+                <CheckCircle2 size={16} color="#60A5FA" /> Real-time booking &amp; chat
+              </div>
+              <div className="login-trust-item" style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 14px", borderRadius: "10px", background: "rgba(255, 255, 255, 0.1)", border: "1px solid rgba(255, 255, 255, 0.18)", color: "#FFFFFF", fontSize: "0.88rem", fontWeight: 600 }}>
+                <CheckCircle2 size={16} color="#60A5FA" /> Secure online checkout
+              </div>
             </div>
           </div>
         </div>
