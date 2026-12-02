@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { registerUser } from "../services/authService";
+import { ShieldCheck, CheckCircle2, ArrowRight } from "lucide-react";
+import "./Login.css";
 
 function Register() {
   const navigate = useNavigate();
@@ -81,90 +83,114 @@ function Register() {
   }
 
   return (
-    <div className="auth-page">
-      <div className="auth-card register-card">
-        <div className="auth-header">
-          <div className="auth-icon">S</div>
-
-          <h1>Create your account</h1>
-
-          <p>Join ServeConnect and get started.</p>
+    <div className="login-split-page">
+      <div className="login-left-section" style={{ backgroundImage: "url(/images/login-hero.jpg)", backgroundSize: "cover", backgroundPosition: "center" }}>
+        <div className="login-hero-overlay">
+          <Link to="/" className="login-brand-row" style={{ textDecoration: "none" }}>
+            <span className="login-brand-icon">S</span>
+            <span className="login-brand-text">ServeConnect</span>
+          </Link>
+          <div className="login-hero-content">
+            <span className="login-hero-pill">
+              <ShieldCheck size={14} /> Verified Home Services
+            </span>
+            <h1 className="login-hero-title">Join ServeConnect in seconds.</h1>
+            <p className="login-hero-subtitle">
+              Book background-verified technicians for plumbing, electrical, cleaning, and repairs—or register as a skilled partner.
+            </p>
+            <div className="login-trust-list">
+              <div className="login-trust-item"><CheckCircle2 size={16} /> Transparent hourly rates</div>
+              <div className="login-trust-item"><CheckCircle2 size={16} /> Real-time booking &amp; chat</div>
+              <div className="login-trust-item"><CheckCircle2 size={16} /> Secure online checkout</div>
+            </div>
+          </div>
         </div>
+      </div>
 
-        {error && <div className="form-error">{error}</div>}
-
-        {success && <div className="form-success">{success}</div>}
-
-        <form className="auth-form" onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="name">Full name</label>
-
-            <input
-              id="name"
-              name="name"
-              type="text"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="Enter your full name"
-            />
+      <div className="login-right-section">
+        <div className="login-card-container">
+          <div className="login-header-group">
+            <span className="login-header-badge">Create Account</span>
+            <h2 className="login-title">Create your account</h2>
+            <p className="login-subtitle">Join ServeConnect and get started.</p>
           </div>
 
-          <div className="form-group">
-            <label htmlFor="register-email">Email address</label>
+          {error && <div className="form-error">{error}</div>}
+          {success && <div className="form-success">{success}</div>}
 
-            <input
-              id="register-email"
-              name="email"
-              type="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="you@example.com"
-            />
-          </div>
+          <form className="auth-form" onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label htmlFor="name">Full name</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                className="login-input-field"
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="Enter your full name"
+              />
+            </div>
 
-          <div className="form-group">
-            <label htmlFor="register-password">Password</label>
+            <div className="form-group">
+              <label htmlFor="register-email">Email address</label>
+              <input
+                id="register-email"
+                name="email"
+                type="email"
+                className="login-input-field"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="you@example.com"
+              />
+            </div>
 
-            <input
-              id="register-password"
-              name="password"
-              type="password"
-              value={formData.password}
-              onChange={handleChange}
-              placeholder="Create a password"
-            />
-          </div>
+            <div className="form-group">
+              <label htmlFor="register-password">Password</label>
+              <input
+                id="register-password"
+                name="password"
+                type="password"
+                className="login-input-field"
+                value={formData.password}
+                onChange={handleChange}
+                placeholder="Create a password"
+              />
+            </div>
 
-          <div className="form-group">
-            <label htmlFor="role">Account type</label>
+            <div className="form-group">
+              <label htmlFor="role">Account type</label>
+              <select
+                id="role"
+                name="role"
+                className="login-input-field"
+                value={formData.role}
+                onChange={handleChange}
+              >
+                <option value="" disabled>
+                  Select account type
+                </option>
+                <option value="customer">Customer</option>
+                <option value="worker">Worker</option>
+              </select>
+            </div>
 
-            <select
-              id="role"
-              name="role"
-              value={formData.role}
-              onChange={handleChange}
+            <button
+              type="submit"
+              className="login-submit-button"
+              disabled={loading}
+              style={{ width: "100%", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}
             >
-              <option value="" disabled>
-                Select account type
-              </option>
+              <span>{loading ? "Creating account..." : "Create Account"}</span>
+              {!loading && <ArrowRight size={16} />}
+            </button>
+          </form>
 
-              <option value="customer">Customer</option>
-              <option value="worker">Worker</option>
-            </select>
-          </div>
-
-          <button
-            type="submit"
-            className="btn btn-primary full-width"
-            disabled={loading}
-          >
-            {loading ? "Creating account..." : "Create Account"}
-          </button>
-        </form>
-
-        <div className="auth-footer">
-          <p>
-            Already have an account? <Link to="/login">Login</Link>
+          <p className="login-footer-text" style={{ marginTop: "1.25rem", textAlign: "center" }}>
+            Already have an account?{" "}
+            <Link to="/login" className="login-link-highlight">
+              Login
+            </Link>
           </p>
         </div>
       </div>
