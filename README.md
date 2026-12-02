@@ -510,20 +510,31 @@ npm test
 
 ### Test Suite Execution Results:
 ```text
-Test Suites: 7 passed, 7 total
-Tests:       65 passed, 65 total
+Test Suites: 8 passed, 8 total
+Tests:       82 passed, 82 total
 Snapshots:   0 total
-Time:        59.177 s
 ```
 
-Coverage breakdown across all 7 test suites:
+### Testing Strategy & Types Used
+
+| Test Type | Used in ServeConnect | How / Where Applied |
+| :--- | :--- | :--- |
+| **Unit Testing** | Yes (Jest) | Isolated logic tests such as time-slot parsing & duration calculation (`booking.test.js`), pricing calculations, and HMAC-SHA256 signature validation (`razorpay.test.js`). |
+| **Integration Testing** | Yes (Jest + Supertest) | Full API endpoint + controller + MongoDB/middleware tests across all 8 suites (`auth`, `loginRoleDetection`, `search`, `booking`, `workerVerification`, `payment`, `razorpay`, `review`). |
+| **Functional Testing** | Yes | Verified core user flows: registration/login role routing, worker search & filtering, double-booking prevention, admin approval/rejection + emails, checkout, and verified reviews. |
+| **System / E2E Testing** | Yes (Live Smoke) | Verified the deployed Render stack (React Static Site + Express/Socket.io Web Service + MongoDB Atlas) via `/health`, CORS headers, and live browser workflows. |
+| **Acceptance Testing** | Yes (Manual UAT) | UI/UX, responsive layout, and feature verification across Home, Search, Bookings, Register, and Admin pages. |
+| **Non-Functional Testing** | Partial | **Security** (JWT, `bcryptjs`, RBAC ownership checks, HMAC/webhook verification) and **Responsiveness / Build** (`vite build` + mobile-to-ultrawide layouts) verified; formal load/stress benchmarking not run. |
+
+Coverage breakdown across all 8 test suites:
 1. `tests/loginRoleDetection.test.js` (10 tests): Unified login for Admin (`admin@serveconnect.com` / `admin123`), Worker, and Customer; automatic role detection; RBAC route guard enforcement (403 for non-admins); and public admin registration prevention.
 2. `tests/auth.test.js` (13 tests): Registration, duplicate user handling, password hashing and comparison, JWT issuance, and RBAC middleware.
 3. `tests/booking.test.js` (8 tests): Booking creation, double-booking prevention, worker booking retrieval, and acceptance.
 4. `tests/payment.test.js` (9 tests): Stripe PaymentIntent creation, server-side amount calculation, client-side amount tampering prevention, duplicate payment checks, webhook signature verification, `payment_intent.succeeded` & `payment_intent.payment_failed` handlers, and booking authorization.
-5. `tests/review.test.js` (7 tests): Review submission, rating range (1-5) validation, one review per booking rule, completed booking eligibility check, and worker average rating recalculation.
-6. `tests/workerVerification.test.js` (8 tests): Unapproved worker booking acceptance block, Cloudinary image and document uploads, admin approval/rejection lifecycle with reason tracking.
-7. `tests/search.test.js` (10 tests): Approved worker exclusivity in customer search, category filtering, and descending rating ranking.
+5. `tests/razorpay.test.js`: Razorpay order creation, booking ownership & completion checks, HMAC-SHA256 signature verification, and invalid signature rejection.
+6. `tests/review.test.js` (7 tests): Review submission, rating range (1-5) validation, one review per booking rule, completed booking eligibility check, and worker average rating recalculation.
+7. `tests/workerVerification.test.js` (8 tests): Unapproved worker booking acceptance block, Cloudinary image and document uploads, admin approval/rejection lifecycle with reason tracking.
+8. `tests/search.test.js` (10 tests): Approved worker exclusivity in customer search, category filtering, and descending rating ranking.
 
 ---
 
